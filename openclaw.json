@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.19",
+    "lastTouchedAt": "2026-04-07T20:01:06.624Z"
+  },
+  "models": {
+    "providers": {
+      "gemini": {
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "apiKey": "AIzaSyAUDWNlY9b9maIEWweIhd1Z2mt6s9GIvgw",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gemini-2.5-flash",
+            "name": "Gemini 2.5 Flash",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "api": "openai-completions"
+          }
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "apiKey": "ollama-local",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "llama3:8b-instruct-q4_K_M",
+            "name": "llama3:8b-instruct-q4_K_M",
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 8192,
+            "reasoning": false,
+            "maxTokens": 8192,
+            "api": "ollama"
+          },
+          {
+            "id": "qwen3-vl:235b-cloud",
+            "name": "qwen3-vl:235b-cloud",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 8192,
+            "api": "ollama"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama/llama3:8b-instruct-q4_K_M"
+      },
+      "imageModel": {
+        "primary": "gemini/gemini-2.0-flash-exp"
+      },
+      "workspace": "C:\\Users\\Novo\\.openclaw\\workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "amelia",
+        "default": true,
+        "model": {
+          "primary": "ollama/qwen3-vl:235b-cloud"
+        }
+      },
+      {
+        "id": "aya"
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "amelia",
+        "aya"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "amelia",
+      "match": {
+        "channel": "telegram",
+        "accountId": "amelia"
+      }
+    },
+    {
+      "agentId": "aya",
+      "match": {
+        "channel": "telegram",
+        "accountId": "aya"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "channels": {
+    "telegram": {
+      "accounts": {
+        "amelia": {
+          "botToken": "8721495774:AAElxH1KA368R6nWjIL41qhKMbMM7h2pujY",
+          "dmPolicy": "pairing",
+          "groupPolicy": "allowlist",
+          "name": "Amelia"
+        },
+        "aya": {
+          "botToken": "8728627037:AAG2cwuMpLgUloRzgbaN_XyKX1QBOHywuAM",
+          "dmPolicy": "pairing",
+          "groupPolicy": "allowlist",
+          "name": "Aya"
+        },
+        "default": {
+          "botToken": "8721495774:AAElxH1KA368R6nWjIL41qhKMbMM7h2pujY",
+          "dmPolicy": "pairing",
+          "groupPolicy": "allowlist"
+        }
+      },
+      "enabled": true,
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "be25d0254da24d0a2a1ef9c72db6c42300ef9f61c76c52af"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true,
+        "config": {}
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-07T20:01:03.834Z",
+    "lastRunVersion": "2026.4.5",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  }
+}
